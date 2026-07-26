@@ -1,7 +1,7 @@
 {
   "_INSTRUCCIONES": "Edita este archivo tras cada etapa y haz commit. El visor lo lee al abrirse. NO borres las comillas ni las comas. Fecha de última actualización abajo.",
-  "actualizado": "2026-07-24",
-  "ultima_etapa": 19,
+  "actualizado": "2026-07-26",
+  "ultima_etapa": 21,
   "_ayuda_abandonos": "Lista de corredores que han abandonado. Escribe el nombre EXACTO como aparece en el visor (panel Equipos). Añade una línea por cada uno, separadas por comas.",
   "abandonos": [
     "Clément Berthet",
@@ -27,7 +27,9 @@
     "Brandon McNulty",
     "José Félix Parra",
     "Edoardo Affini",
-    "Einer Rubio"
+    "Einer Rubio",
+    "Pascal Ackermann",
+    "Ilan Van Wilder"
   ],
   "_ayuda_clasificaciones": "Top de cada clasificación tras la última etapa. Deja las listas vacías [] si aún no ha empezado la carrera. Formato de cada línea: {\"pos\":1,\"nombre\":\"...\",\"equipo\":\"...\",\"valor\":\"...\"}. En 'general' valor es el tiempo (ej '52:30:14' o '+0:00'); en 'puntos' y 'montana' es el número de puntos; en 'jovenes' el tiempo.",
   "general": [
@@ -35,13 +37,13 @@
       "pos": 1,
       "nombre": "Tadej Pogačar",
       "equipo": "UAE Emirates-XRG",
-      "valor": "líder"
+      "valor": "73:56:26"
     },
     {
       "pos": 2,
       "nombre": "Remco Evenepoel",
       "equipo": "Red Bull-BORA-hansgrohe",
-      "valor": "+7:11"
+      "valor": "+6:26"
     },
     {
       "pos": 3,
@@ -53,43 +55,43 @@
       "pos": 4,
       "nombre": "Paul Seixas",
       "equipo": "Decathlon-CMA CGM",
-      "valor": "+10:06"
+      "valor": "+11:56"
     },
     {
       "pos": 5,
       "nombre": "Lenny Martinez",
       "equipo": "Bahrain-Victorious",
-      "valor": "+13:00"
+      "valor": "+13:02"
     },
     {
       "pos": 6,
       "nombre": "Mattias Skjelmose",
       "equipo": "Lidl-Trek",
-      "valor": ""
+      "valor": "+14:59"
     },
     {
       "pos": 7,
       "nombre": "Juan Ayuso",
       "equipo": "Lidl-Trek",
-      "valor": "+15:58"
+      "valor": "+17:48"
     },
     {
       "pos": 8,
       "nombre": "Richard Carapaz",
       "equipo": "EF Education-EasyPost",
-      "valor": ""
+      "valor": "+20:00"
     },
     {
       "pos": 9,
       "nombre": "Tom Pidcock",
       "equipo": "Pinarello-Q36.5",
-      "valor": ""
+      "valor": "+29:28"
     },
     {
       "pos": 10,
       "nombre": "Jordan Jegat",
       "equipo": "TotalEnergies",
-      "valor": ""
+      "valor": "+33:21"
     }
   ],
   "puntos": [
@@ -97,7 +99,7 @@
       "pos": 1,
       "nombre": "Mads Pedersen",
       "equipo": "Lidl-Trek",
-      "valor": "502 pts"
+      "valor": "527 pts"
     },
     {
       "pos": 2,
@@ -117,19 +119,19 @@
       "pos": 1,
       "nombre": "Richard Carapaz",
       "equipo": "EF Education-EasyPost",
-      "valor": "91 pts"
+      "valor": "156 pts"
     },
     {
       "pos": 2,
       "nombre": "Tadej Pogačar",
       "equipo": "UAE Emirates-XRG",
-      "valor": "90 pts"
+      "valor": "100 pts"
     },
     {
       "pos": 3,
       "nombre": "Valentin Paret-Peintre",
       "equipo": "Soudal Quick-Step",
-      "valor": "84 pts"
+      "valor": "99 pts"
     }
   ],
   "jovenes": [
@@ -137,19 +139,19 @@
       "pos": 1,
       "nombre": "Isaac del Toro",
       "equipo": "UAE Emirates-XRG",
-      "valor": "líder"
+      "valor": "campeón"
     },
     {
       "pos": 2,
       "nombre": "Paul Seixas",
       "equipo": "Decathlon-CMA CGM",
-      "valor": "+0:24"
+      "valor": "+2:14"
     },
     {
       "pos": 3,
       "nombre": "Lenny Martinez",
       "equipo": "Bahrain-Victorious",
-      "valor": "+3:18"
+      "valor": "+3:20"
     }
   ],
   "_ayuda_maillots": "Portadores actuales de cada maillot (se resaltan en el visor). Nombre exacto o vacío ''.",
@@ -179,7 +181,9 @@
     "16": "Remco Evenepoel",
     "17": "Jasper Philipsen",
     "18": "Richard Carapaz",
-    "19": "Tadej Pogačar"
+    "19": "Tadej Pogačar",
+    "20": "Richard Carapaz",
+    "21": "Mathieu van der Poel"
   },
   "_ayuda_resultados_etapa": "Resultado (top) de CADA etapa ya disputada, con tiempos. Clave = número de etapa (texto). Cada corredor: {\"pos\":1,\"nombre\":\"...\",\"equipo\":\"...\",\"tiempo\":\"...\"}. El 1º lleva el tiempo total (ej '4:12:33') y el resto la diferencia (ej '+0:14', o 'm.t.' si es el mismo tiempo). Deja {} mientras no haya nada; añade una etapa cuando se dispute. La clasificación GENERAL (que cambia cada día) va arriba en 'general'.",
   "resultados_etapa": {
@@ -897,6 +901,46 @@
         "nombre": "Richard Carapaz",
         "equipo": "EF Education-EasyPost",
         "tiempo": "+0:09"
+      }
+    ],
+    "20": [
+      {
+        "pos": 1,
+        "nombre": "Richard Carapaz",
+        "equipo": "EF Education-EasyPost",
+        "tiempo": "4:59:39"
+      },
+      {
+        "pos": 2,
+        "nombre": "Remco Evenepoel",
+        "equipo": "Red Bull-BORA-hansgrohe",
+        "tiempo": "+0:26"
+      },
+      {
+        "pos": 3,
+        "nombre": "Sepp Kuss",
+        "equipo": "Visma-Lease a Bike",
+        "tiempo": "+0:31"
+      }
+    ],
+    "21": [
+      {
+        "pos": 1,
+        "nombre": "Mathieu van der Poel",
+        "equipo": "Alpecin-Premier Tech",
+        "tiempo": ""
+      },
+      {
+        "pos": 2,
+        "nombre": "Jasper Philipsen",
+        "equipo": "Alpecin-Premier Tech",
+        "tiempo": "m.t."
+      },
+      {
+        "pos": 3,
+        "nombre": "Mads Pedersen",
+        "equipo": "Lidl-Trek",
+        "tiempo": "m.t."
       }
     ]
   }
