@@ -263,6 +263,43 @@
   .rider.dnf .abflag{display:inline-block;margin-left:auto;font:800 8px/1 Inter;letter-spacing:.04em;color:#fff;background:#c8102e;padding:2px 5px;border-radius:4px;flex:0 0 auto;text-decoration:none}
   .teamsfoot{margin-top:8px;font:500 10px/1.4 Inter;color:var(--muted)}
   .teamsfoot button{margin-top:5px;background:none;border:1px solid var(--panel-line);color:#eef2f7;border-radius:7px;padding:4px 9px;font:600 10px Inter;cursor:pointer}
+  /* ===== Clasificación final (modal) ===== */
+  .finalmodal{position:fixed;inset:0;z-index:40;display:none;align-items:flex-start;justify-content:center;
+    background:rgba(5,7,10,.74);backdrop-filter:blur(6px);overflow-y:auto;padding:38px 16px;-webkit-overflow-scrolling:touch}
+  .finalmodal.open{display:flex}
+  .finalcard{position:relative;width:100%;max-width:560px;margin:auto;background:var(--panel);backdrop-filter:blur(12px);
+    border:1px solid var(--panel-line);border-radius:18px;padding:22px 20px 26px;box-shadow:0 24px 70px rgba(0,0,0,.5)}
+  .finalcard .fclose{position:absolute;top:12px;right:12px;width:34px;height:34px;border-radius:10px;border:1px solid var(--panel-line);
+    background:rgba(255,255,255,.05);color:var(--text);font:600 15px/1 Inter;cursor:pointer}
+  .finalcard .fclose:hover{border-color:rgba(255,255,255,.28)}
+  .finalcard .feyebrow{font:700 10px/1 Inter;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+  .finalcard h2{margin:7px 0 2px;font:800 27px/1 Oswald;letter-spacing:.4px}
+  .finalcard h2 .yr{color:var(--jaune)}
+  .finalsub{font:500 11px/1.35 Inter;color:var(--muted);margin-bottom:16px}
+  .jwrap{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:16px}
+  .jcard{display:flex;align-items:center;gap:9px;padding:9px 11px;border-radius:11px;border:1px solid var(--panel-line);background:rgba(255,255,255,.03)}
+  .jcard .chip{width:26px;height:26px;border-radius:7px;flex:0 0 auto;border:1px solid rgba(0,0,0,.25)}
+  .jcard .jk{font:700 8.5px/1.1 Inter;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+  .jcard .jn{font:700 12.5px/1.15 Inter;color:var(--text);margin-top:2px}
+  .chip.c-yel{background:#FFD400}.chip.c-grn{background:#1F9E57}
+  .chip.c-pois{background:#fff;background-image:radial-gradient(#E4032E 40%,transparent 42%);background-size:8px 8px}
+  .chip.c-wht{background:#fff}
+  .podium{display:flex;align-items:flex-end;justify-content:center;gap:8px;margin:4px 0 6px}
+  .pstep{flex:1;max-width:160px;text-align:center;background:rgba(255,255,255,.04);border:1px solid var(--panel-line);
+    border-bottom:0;border-radius:12px 12px 0 0;padding:10px 6px}
+  .pstep .ppos{font:800 22px/1 Oswald;color:var(--muted)}
+  .pstep .pn{font:700 12px/1.18 Inter;margin-top:4px}
+  .pstep .pt{font:600 10.5px/1 Inter;color:var(--muted);margin-top:3px}
+  .pstep.p1{background:rgba(255,212,0,.15);border-color:rgba(255,212,0,.45);padding-bottom:28px}
+  .pstep.p1 .ppos{color:var(--jaune);font-size:26px}
+  .pstep.p2{padding-bottom:16px}.pstep.p3{padding-bottom:8px}
+  .fsec{margin-top:14px}
+  .fsec h3{font:700 10px/1 Inter;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:0 2px 6px}
+  .frow{display:flex;align-items:center;gap:8px;padding:5px 4px;border-bottom:1px solid rgba(255,255,255,.05);font:500 12px/1.2 Inter}
+  .frow .fp{width:20px;text-align:right;color:var(--muted);font-weight:700;font-variant-numeric:tabular-nums;flex:0 0 auto}
+  .frow .fn{flex:1;min-width:0}.frow .fn small{color:var(--muted);margin-left:6px;font-size:10px}
+  .frow .fv{color:var(--jaune);font-weight:600;font-variant-numeric:tabular-nums;flex:0 0 auto}
+  .frow.win .fn{font-weight:700}
   .keyhint{position:absolute;right:14px;bottom:150px;z-index:5;font:500 10px/1 Inter;color:var(--muted);
     background:var(--panel);border:1px solid var(--panel-line);border-radius:8px;padding:5px 8px;backdrop-filter:blur(6px)}
   @media (pointer:coarse){.keyhint{display:none}}
@@ -301,6 +338,7 @@
 </div>
 <button class="teamsbtn" id="teamsbtn" title="Equipos y corredores">👥 Equipos</button>
 <button class="todaybtn" id="todaybtn" title="Ir a la etapa de hoy">📍 Hoy</button>
+<div class="finalmodal" id="finalmodal" role="dialog" aria-modal="true" aria-label="Clasificación final"><div class="finalcard" id="finalcard"></div></div>
 <div class="todaytoast" id="todaytoast" role="status" aria-live="polite"></div>
 <div class="teamspanel" id="teamspanel"></div>
 <div class="peakcard" id="peakcard"></div>
@@ -315,6 +353,7 @@
     <button class="btn" id="puertos" aria-pressed="false">⛰ <span class="lbl">Puertos</span></button>
     <button class="btn" id="toggleProfile" aria-pressed="true" title="Ocultar perfil">📈 <span class="lbl">Perfil</span></button>
     <button class="btn" id="meteobtn" aria-pressed="false" title="Previsión meteorológica">🌦️ <span class="lbl">Meteo</span></button>
+    <button class="btn" id="finalbtn" title="Clasificación final del Tour">🏆 <span class="lbl">Final</span></button>
     <div class="spacer"></div>
     <div class="speed" role="group" aria-label="Velocidad">
       <button data-speed="0.5">0.5×</button>
@@ -1015,6 +1054,50 @@ function goToday(){
   }
 }
 document.getElementById('todaybtn').onclick=goToday;
+
+/* ===== Clasificación final del Tour (botón 🏆 Final) ===== */
+function renderFinal(){
+  const g=LIVE.general||[], m=LIVE.maillots||{};
+  const jerseys=[['Maillot amarillo · General','c-yel',m.amarillo],
+                 ['Maillot verde · Puntos','c-grn',m.verde],
+                 ['Maillot de lunares · Montaña','c-pois',m.lunares],
+                 ['Maillot blanco · Jóvenes','c-wht',m.blanco]];
+  const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  let h='<button class="fclose" id="fclose" aria-label="Cerrar">✕</button>';
+  h+='<div class="feyebrow">Clasificación final</div>';
+  h+='<h2>Tour de France <span class="yr">2026</span></h2>';
+  const sub=[]; if(LIVE.ultima_etapa)sub.push('Tras '+LIVE.ultima_etapa+' etapas');
+  if(LIVE.actualizado)sub.push('actualizado '+LIVE.actualizado);
+  h+='<div class="finalsub">'+esc(sub.join(' · '))+'</div>';
+  // Ganadores de los cuatro maillots
+  h+='<div class="jwrap">';
+  jerseys.forEach(([k,c,n])=>{ h+='<div class="jcard"><span class="chip '+c+'"></span><div><div class="jk">'+esc(k)+'</div><div class="jn">'+esc(n||'—')+'</div></div></div>'; });
+  h+='</div>';
+  // Podio de la general (2 - 1 - 3)
+  if(g.length>=3){
+    const t1=(g[0].valor&&g[0].valor!=='líder')?g[0].valor:'🏆 Campeón';
+    const step=(r,cls,t)=>'<div class="pstep '+cls+'"><div class="ppos">'+esc(r.pos)+'</div><div class="pn">'+esc(r.nombre)+'</div><div class="pt">'+esc(t!=null?t:(r.valor||''))+'</div></div>';
+    h+='<div class="podium">'+step(g[1],'p2')+step(g[0],'p1',t1)+step(g[2],'p3')+'</div>';
+  }
+  // Tablas completas
+  const secs=[['general','General (GC)'],['puntos','Puntos (verde)'],['montana','Montaña (lunares)'],['jovenes','Jóvenes (blanco)']];
+  let any=false;
+  secs.forEach(([key,label])=>{
+    const arr=LIVE[key]||[]; if(!arr.length)return; any=true;
+    h+='<div class="fsec"><h3>'+label+'</h3>';
+    arr.forEach((r,i)=>{ h+='<div class="frow'+(i===0?' win':'')+'"><span class="fp">'+esc(r.pos)+'</span><span class="fn">'+esc(r.nombre)+(r.equipo?'<small>'+esc(r.equipo)+'</small>':'')+'</span><span class="fv">'+esc(r.valor||'')+'</span></div>'; });
+    h+='</div>';
+  });
+  if(!any)h+='<div class="finalsub">La clasificación aparecerá cuando se carguen los datos de la carrera.</div>';
+  document.getElementById('finalcard').innerHTML=h;
+  document.getElementById('fclose').onclick=closeFinal;
+}
+function openFinal(){ renderFinal(); document.getElementById('finalmodal').classList.add('open'); }
+function closeFinal(){ document.getElementById('finalmodal').classList.remove('open'); }
+document.getElementById('finalbtn').onclick=openFinal;
+document.getElementById('finalmodal').addEventListener('click',e=>{ if(e.target.id==='finalmodal')closeFinal(); });
+document.addEventListener('keydown',e=>{ if(e.key==='Escape')closeFinal(); });
+
 /* Ocultar/mostrar la gráfica de perfil (con preferencia persistente).
    Usa max-height/opacity (no display:none) para que drawProfile/updateProfile
    sigan midiendo el SVG y dibujando aunque el perfil esté oculto. */
